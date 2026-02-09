@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffe6e6;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 50px;
+      color: #ff3366;
+      font-size: 3em;
+    }
+
+    .buttons {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      color: #333;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 50px;
+      font-size: 1.5em;
+      color: #ff3366;
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 5s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -15px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 15px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(-45deg); }
+      100% { transform: translateY(-10vh) rotate(-45deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+  <div id="message">I knew you would say yes! ❤️<br>See you today at <strong>Sunset Hotel, 7 PM</strong>! 💖</div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const message = document.getElementById('message');
+  
+    // Keep track of current position
+    let noBtnX = noBtn.offsetLeft || window.innerWidth / 2;
+    let noBtnY = noBtn.offsetTop || window.innerHeight / 2;
+  
+    // Move the No button small distance
+    noBtn.addEventListener('mouseover', () => {
+      const maxMove = 100; // max pixels to move
+      let newX = noBtnX + (Math.random() * 2 - 1) * maxMove;
+      let newY = noBtnY + (Math.random() * 2 - 1) * maxMove;
+  
+      // Keep button inside window
+      newX = Math.max(0, Math.min(window.innerWidth - noBtn.offsetWidth, newX));
+      newY = Math.max(0, Math.min(window.innerHeight - noBtn.offsetHeight, newY));
+  
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+  
+      noBtnX = newX;
+      noBtnY = newY;
+    });
+  
+    // Show message on Yes
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      yesBtn.style.display = 'none';
+      noBtn.style.display = 'none';
+    });
+  
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+      document.body.appendChild(heart);
+  
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+  
+    setInterval(createHeart, 500);
+  </script>
+  
+</body>
+</html>
